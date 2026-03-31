@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Grocery</title>
+    <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="grocery.css">
+</head>
+<body>
+
+ <div class="welcome-sign">Welcome to the Non-Inflated Supermarket</div>
+
+
+
+<img src="images/marketshelf.png" class="shelf">
+
+<!-- Wrap rotated items in a container -->
+<div class="grocery-wrapper fish-wrapper">
+    <img src="images/fish.png" class="fish grocery-item">
+</div>
+
+<div class="grocery-wrapper eggs-wrapper">
+    <img src="images/eggs.png" class="eggs grocery-item">
+</div>
+
+<div class="grocery-wrapper butter-wrapper">
+    <img src="images/butter.png" class="butter grocery-item">
+</div>
+
+<div class="grocery-wrapper tomato-wrapper">
+    <img src="images/tomato.png" class="tomato grocery-item">
+</div>
+
+<img src="images/price.png" class="price">
+<img src="images/FREE.png" class="price2">
+
+<img src="images/Bluebasket.png" class="basket">
+
+<a href="index.html" class="next-button">checkout</a>
+
+<script>
+const basket = document.querySelector('.basket');
+const items = document.querySelectorAll('.grocery-wrapper');
+
+items.forEach(wrapper => {
+    const item = wrapper.querySelector('.grocery-item');
+    wrapper.addEventListener('click', () => {
+        const wrapperRect = wrapper.getBoundingClientRect();
+        const basketRect = basket.getBoundingClientRect();
+
+        const deltaX = basketRect.left + basketRect.width/2 - (wrapperRect.left + wrapperRect.width/2);
+        const deltaY = basketRect.top + basketRect.height/2 - (wrapperRect.top + wrapperRect.height/2);
+
+        wrapper.style.transition = 'transform 0.8s ease-in-out, opacity 0.8s ease-in-out';
+        wrapper.style.transform = `translate(${deltaX}px, ${deltaY}px) scale(0.2)`;
+        wrapper.style.opacity = '0.7';
+
+        setTimeout(() => {
+            wrapper.style.display = 'none';
+        }, 800);
+    });
+});
+</script>
+
+</body>
+</html>

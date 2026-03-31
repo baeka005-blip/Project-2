@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>ChefAlison</title>
+    <link rel="stylesheet" href="final.css">
+</head>
+
+<body>
+
+<img src="images/tray.png" class="top-right">
+<img src="images/tart.png" class="tart" id="tart">
+<img src="images/face.png" class="face">
+<img src="images/speech.png" class="speech">
+
+<div class="floating-text">
+    give it a taste <br>  and rate it!
+</div>
+
+<div class="rating-container">
+  <div class="stars">
+    <span data-value="1" class="star">&#9733;</span>
+    <span data-value="2" class="star">&#9733;</span>
+    <span data-value="3" class="star">&#9733;</span>
+    <span data-value="4" class="star">&#9733;</span>
+    <span data-value="5" class="star">&#9733;</span>
+  </div>
+</div>
+
+<div id="confetti-container"></div>
+
+<script>
+const stars = document.querySelectorAll(".star");
+let currentRating = 0;
+
+stars.forEach(star => {
+    star.addEventListener("click", () => {
+        currentRating = parseInt(star.dataset.value);
+        updateStars(currentRating);
+
+        if (currentRating === 5) {
+            triggerConfetti(50); // number of confetti pieces
+        }
+    });
+});
+
+function updateStars(rating) {
+    stars.forEach(star => {
+        if (parseInt(star.dataset.value) <= rating) {
+            star.classList.add("filled");
+        } else {
+            star.classList.remove("filled");
+        }
+    });
+}
+
+// Confetti function
+function triggerConfetti(count) {
+    const container = document.getElementById("confetti-container");
+
+    for (let i = 0; i < count; i++) {
+        const confetti = document.createElement("div");
+        confetti.classList.add("confetti");
+
+        confetti.style.left = Math.random() * window.innerWidth + "px";
+        confetti.style.backgroundColor = randomColor();
+
+        const size = Math.random() * 10 + 5; // 5px to 15px
+        confetti.style.width = size + "px";
+        confetti.style.height = size + "px";
+
+        confetti.style.animationDuration = (1 + Math.random() * 1) + "s";
+
+        container.appendChild(confetti);
+
+        confetti.addEventListener("animationend", () => {
+            confetti.remove();
+        });
+    }
+}
+
+function randomColor() {
+    const colors = ["#FFD700", "#FF4500", "#32CD32", "#1E90FF", "#FF69B4"];
+    return colors[Math.floor(Math.random() * colors.length)];
+}
+
+// Tart click "eating" logic
+const tart = document.getElementById("tart");
+const tartStages = [
+    "images/tart1.png",
+    "images/tart2.png",
+    "images/tart3.png",
+    "images/tart4.png"
+];
+const originalTart = "images/tart.png"; // original tart image
+let tartIndex = 0;
+
+tart.addEventListener("click", () => {
+    // show next bite if not at end
+    if (tartIndex < tartStages.length) {
+        tart.src = tartStages[tartIndex];
+        tartIndex++;
+    } else {
+        // reset to original
+        tart.src = originalTart;
+        tartIndex = 0;
+    }
+});
+</script>
+
+</body>
+</html>

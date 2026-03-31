@@ -1,0 +1,142 @@
+/* Reset */
+body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* Rotated background layer */
+body::before {
+    content: "";
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(90deg);
+    width: 100vh;
+    height: 100vw;
+    background-image: url("images/background2.jpeg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat; 
+    z-index: -1;
+}
+
+/* Bowl, chef, spark images */
+.bowl {
+    position: fixed;
+    bottom: 100px;
+    right: 100px;
+    width: 800px;
+    height: auto;
+}
+
+.chef {
+    position: fixed;
+    bottom: -120px;
+    left: 100px;
+    width: 450px;
+    height: auto;
+}
+
+.spark {
+    position: fixed;
+    bottom: 10px;
+    left: 0px;
+    width: 600px;
+    height: auto;
+}
+
+/* Text */
+.text {
+    position: fixed;
+    top: 35px;
+    left: 230px;
+    font-family: 'Luckiest Guy', sans-serif;
+    font-size: 100px;
+    color: rgba(203, 92, 92, 1);
+    transform: rotate(3deg);
+}
+
+/* Vertical buttons */
+.button-group {
+    position: absolute;
+    top: 100px;
+    left: 1050px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.v-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+    font-family: 'Luckiest Guy', sans-serif;
+    font-size: 20px;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: transform 0.2s, background-color 0.3s;
+    width: 150px;
+    height: 45px;
+    background-color: rgba(203, 92, 92, 1);
+    color: white;
+}
+
+.v-btn:hover {
+    transform: scale(1.05);
+    filter: brightness(1.1);
+}
+
+/* Bottom right circular button */
+.circle-btn {
+    position: fixed;
+    bottom: 40px;
+    right: 40px;
+    background-color: rgba(203, 92, 92, 1);
+    color: white;
+    font-family: 'Luckiest Guy', sans-serif;
+    font-size: 20px;
+    padding: 20px;
+    border-radius: 50%;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.2s, filter 0.3s;
+}
+
+.circle-btn .arrow {
+    margin-left: 8px;
+    font-weight: bold;
+}
+
+.circle-btn:hover {
+    transform: scale(1.1);
+    filter: brightness(1.1);
+}
+
+/* Ingredient image */
+.ingredient {
+    position: fixed;
+    width: 100px;
+    height: auto;
+    cursor: pointer;
+    z-index: 1000;
+}
+
+
+/* Hover effect for ingredient images */
+.ingredient:hover {
+    transform: scale(1.1);       /* slightly bigger */
+    filter: brightness(1.2);     /* brighten a little */
+    cursor: grab;                /* shows user it can be picked up */
+    transition: transform 0.2s, filter 0.2s;
+}
+
+/* While the ingredient is being carried by the mouse */
+.ingredient:active {
+    cursor: grabbing;
+}

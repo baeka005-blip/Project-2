@@ -1,0 +1,152 @@
+/* Reset */
+body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* Create a rotated background layer */
+body::before {
+    content: "";
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: 100vh; /* swapped */
+    height: 100vw; /* swapped */
+    background-image: url('images/backgroundindex.jpeg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    transform: translate(-50%, -50%) rotate(90deg);
+    z-index: -1;
+}
+
+/* Center content */
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* Main PNG */
+.main-image {
+    width: 60%;
+    max-width: 800px;
+}
+
+/* =========================
+   CUSTOMIZATION VARIABLES
+   ========================= */
+:root {
+    /* WHAT (top-left) */
+    --what-color: rgba(203, 92, 92, 1);
+    --what-size: 200px;
+    --what-top: 20px;
+    --what-left: 20px;
+    --what-rotation: 1.85deg;
+    --what-font: 'Luckiest Guy', sans-serif;
+
+    /* DO (middle-right) */
+    --do-color: rgba(203, 92, 92, 1);
+    --do-size: 200px;
+    --do-top: 50%;
+    --do-right: 40px;
+    --do-rotation: 0deg;
+    --do-font: 'Luckiest Guy', sans-serif;
+
+    /* I BUY? (bottom-center) */
+    --buy-color: rgba(203, 92, 92, 1);
+    --buy-size: 200px;
+    --buy-bottom: -10px;
+    --buy-left: 600px;
+    --buy-rotation: 0deg;
+    --buy-font: 'Luckiest Guy', sans-serif;
+}
+
+.text-what {
+    position: absolute;
+    top: var(--what-top);
+    left: var(--what-left);
+    font-family: var(--what-font);
+    font-size: var(--what-size);
+    color: var(--what-color);
+    transform: rotate(var(--what-rotation));
+    transform-origin: top left;
+    z-index: 10;
+}
+
+.text-do {
+    position: absolute;
+    top: var(--do-top);
+    right: var(--do-right);
+    font-family: var(--do-font);
+    font-size: var(--do-size);
+    color: var(--do-color);
+    transform: translateY(-50%) rotate(var(--do-rotation));
+    transform-origin: center;
+    z-index: 10;
+}
+
+.text-buy {
+    position: absolute;
+    bottom: var(--buy-bottom);
+    left: var(--buy-left);
+    font-family: var(--buy-font);
+    font-size: var(--buy-size);
+    color: var(--buy-color);
+    transform: translateX(-50%) rotate(var(--buy-rotation));
+    transform-origin: center;
+    white-space: nowrap;
+    z-index: 10;
+}
+
+/* =========================
+   NEXT BUTTON
+   ========================= */
+:root {
+    --next-bg-color: rgba(203, 92, 92, 1);
+    --next-text-color: white;
+    --next-width: 150px;
+    --next-height: 60px;
+    --next-font-size: 24px;
+    --next-bottom: 30px;
+    --next-right: 30px;
+    --next-border-radius: 30px; /* makes it oval */
+}
+
+.next-button {
+    position: absolute;
+    bottom: var(--next-bottom);
+    right: var(--next-right);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: var(--next-width);
+    height: var(--next-height);
+    background-color: var(--next-bg-color);
+    color: var(--next-text-color);
+    font-size: var(--next-font-size);
+    font-family: var(--what-font); /* reuse font variable */
+    text-decoration: none;
+    border-radius: var(--next-border-radius);
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+    z-index: 10;
+}
+
+.next-button:hover {
+    background-color: rgba(203, 92, 92, 0.8);
+    transform: scale(1.05);
+}
+
+.left-button {
+    left: var(--next-right); /* same spacing from left as your first button has from right */
+    right: auto; /* override the original right positioning */
+    bottom: var(--next-bottom);
+}
+
+
+
+

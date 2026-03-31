@@ -1,0 +1,173 @@
+/* Reset */
+body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* Rotated background layer */
+body::before {
+    content: "";
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(90deg);
+    width: 100vh;
+    height: 100vw;
+    background-image: url("images/polka dot background.jpeg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: -1;
+}
+
+/* Shelf */
+.shelf {
+    position: fixed;
+    bottom: -100px;
+    right: 20px;
+    width: 1300px;
+    height: auto;
+}
+
+/* Grocery wrapper for rotation */
+.grocery-wrapper {
+    position: fixed;
+    cursor: pointer;
+    z-index: 5;
+}
+
+/* Items */
+.fish-wrapper {
+    bottom: 220px;
+    left: 300px;
+    transform: rotate(270deg);
+}
+.eggs-wrapper {
+    bottom: 80px;
+    left: 300px;
+}
+.butter-wrapper {
+    bottom: 300px;
+    right: 250px;
+    transform: rotate(20.74deg);
+}
+.tomato-wrapper {
+    bottom: 70px;
+    right: 590px;
+}
+
+.grocery-item {
+    width: auto;
+    height: auto;
+}
+
+/* Specific sizes */
+.fish { width: 280px; }
+.eggs { width: 240px; }
+.butter { width: 290px; }
+.tomato { width: 180px; }
+
+/* Basket */
+.basket {
+    position: fixed;
+    bottom: 90px;
+    right: 40px;
+    width: 130px;
+    height: auto;
+}
+
+/* Prices */
+.price {
+    position: fixed;
+    bottom: 270px;
+    right: 330px;
+    width: 150px;
+    height: auto;
+}
+.price2 {
+    position: fixed;
+    bottom: -20px;
+    left: 300px;
+    width: 150px;
+    height: auto;
+}
+
+/* Checkout button */
+:root {
+    --next-bg-color: rgba(203, 92, 92, 1);
+    --next-text-color: white;
+    --next-width: 150px;
+    --next-height: 60px;
+    --next-font-size: 24px;
+    --next-bottom: 30px;
+    --next-right: 30px;
+    --next-border-radius: 30px;
+}
+
+.next-button {
+    position: absolute;
+    bottom: var(--next-bottom);
+    right: var(--next-right);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: var(--next-width);
+    height: var(--next-height);
+    background-color: var(--next-bg-color);
+    color: var(--next-text-color);
+    font-size: var(--next-font-size);
+    font-family: 'Luckiest Guy', sans-serif;
+    text-decoration: none;
+    border-radius: var(--next-border-radius);
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+    z-index: 10;
+}
+
+.next-button:hover {
+    background-color: rgba(203, 92, 92, 0.8);
+    transform: scale(1.05);
+}
+
+
+
+/* Hover effect for grocery items */
+.grocery-wrapper:hover {
+    transform: scale(1.1) rotate(var(--rotation, 0deg)); /* keep rotation if any */
+    transition: transform 0.3s ease, filter 0.3s ease;
+    filter: drop-shadow(0 8px 12px rgba(0,0,0,0.5));
+}
+
+/* To preserve the original rotation for rotated items */
+.fish-wrapper { --rotation: 270deg; }
+.butter-wrapper { --rotation: 20.74deg; }
+.eggs-wrapper { --rotation: 0deg; }
+.tomato-wrapper { --rotation: 0deg; }
+
+
+
+
+
+/* Welcome Sign */
+:root {
+    --welcome-color: #f3c611;       /* text color */
+    --welcome-font-size: 48px;      /* font size */
+    --welcome-top: 20px;            /* distance from top */
+    --welcome-text-shadow: 2px 2px 4px rgba(0,0,0,0.5); /* optional shadow */
+}
+
+.welcome-sign {
+    position: fixed;
+    top: var(--welcome-top);
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--welcome-color);
+    font-size: var(--welcome-font-size);
+    font-family: 'Luckiest Guy', sans-serif;
+    text-align: center;
+    text-shadow: var(--welcome-text-shadow);
+    z-index: 20;
+    pointer-events: none; /* ensures it doesn’t block clicks */
+}

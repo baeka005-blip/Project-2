@@ -1,0 +1,145 @@
+/* Reset */
+body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* Rotated background layer */
+body::before {
+    content: "";
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(90deg);
+    width: 100vh;
+    height: 100vw;
+    background-image: url("images/finalback.jpeg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: -1;
+}
+
+/* Tray image */
+.top-right {
+    position: fixed;
+    top: -260px;
+    right: -90px;
+    width: 950px;
+    height: auto;
+    filter: none;
+}
+
+/* Tart image */
+.tart {
+    position: fixed;
+    top: -480px;
+    right: 50px;
+    width: 750px;
+    height: auto;
+    filter: none;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.tart:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(255,255,255,0.5);
+}
+
+/* face image */
+.face {
+    position: fixed;
+    bottom: -60px;
+    left: 100px;
+    width: 200px;
+    height: auto;
+    filter: none;
+}
+
+/* speech image */
+.speech {
+    position: fixed;
+    bottom: 300px;
+    left: 200px;
+    width: 350px;
+    height: auto;
+    filter: none;
+}
+
+/* Floating text */
+.floating-text {
+    position: fixed;
+    top: 190px;
+    left: 270px;
+    font-family: 'Arial', sans-serif;
+    font-size: 36px;
+    color: #2a2a2a;
+    font-weight: bold;
+    text-shadow: 2px 2px 5px rgba(0,0,0,0.5);
+    z-index: 10;
+}
+
+/* Rating container */
+.rating-container {
+    position: fixed;
+    bottom: 50px;
+    right: 100px;
+    z-index: 20;
+}
+
+/* Stars wrapper */
+.stars {
+    display: flex;
+    gap: 10px;
+}
+
+/* Each star */
+.star {
+    font-size: 120px;
+    color: #ccc;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+/* Filled stars */
+.star.filled {
+    color: #FFD700;
+}
+
+/* Confetti container */
+#confetti-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 50;
+}
+
+/* Confetti pieces */
+.confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background-color: #FFD700;
+    opacity: 1;
+    transform: rotate(0deg);
+    border-radius: 50%;
+    animation: confetti-fall 2s forwards;
+}
+
+@keyframes confetti-fall {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(600px) rotate(720deg);
+        opacity: 0;
+    }
+}

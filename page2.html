@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>ChefAlison</title>
+    <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="page2.css">
+</head>
+<body>
+
+<img src="images/bowl.png" class="bowl">
+<img src="images/chefali.png" class="chef">
+<img src="images/spark.png" class="spark">
+
+<div class="text">chef alison<br>has arrived</div>
+
+<!-- VERTICAL BUTTON GROUP -->
+<div class="button-group">
+    <a href="#" class="v-btn" id="btn1">fish</a>
+    <a href="#" class="v-btn" id="btn2">butter</a>
+    <a href="#" class="v-btn" id="btn3">chocolate</a>
+    <a href="#" class="v-btn" id="btn4">eggs</a>
+    <a href="final.html" class="circle-btn">
+        bake <span class="arrow">→</span>
+    </a>
+</div>
+
+<!-- Container for ingredient images -->
+<div id="ingredients-container"></div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const ingredients = {
+        btn1: "images/fish.png",
+        btn2: "images/butter.png",
+        btn3: "images/chocolate.png",
+        btn4: "images/eggs.png"
+    };
+
+    const chef = document.querySelector('.chef');
+    const chefNormal = "images/chefali.png";          // normal face
+    const chefDisgust = "images/facedisgust.png";   // disgusted face
+
+    let currentIngredient = null;
+    let pickedUp = false;
+    const container = document.getElementById('ingredients-container');
+
+    function toggleIngredient(btnId, buttonElement) {
+        const existingImg = document.getElementById('img-' + btnId);
+
+        // If image exists, remove it
+        if (existingImg) {
+            if (currentIngredient === existingImg) {
+                pickedUp = false;
+                currentIngredient = null;
+            }
+            container.removeChild(existingImg);
+            return;
+        }
+
+        // Otherwise, create the image
+        const img = document.createElement('img');
+        img.src = ingredients[btnId];
+        img.id = 'img-' + btnId;
+        img.className = 'ingredient';
+
+        const rect = buttonElement.getBoundingClientRect();
+        img.style.position = 'fixed';
+        img.style.top = rect.top + 'px';
+        img.style.left = rect.right + 10 + 'px';
+        img.style.width = '100px';
+        img.style.height = 'auto';
+        img.style.cursor = 'pointer';
+        img.style.zIndex = 1000;
+
+        container.appendChild(img);
+
+        // Click to pick up
+        img.addEventListener('click', (e) => {
+            e.stopPropagation();
+            currentIngredient = img;
+            pickedUp = true;
+            img.style.pointerEvents = 'none';
+        });
+
+        // Special behavior for fish button: chef reacts
+        if (btnId === 'btn1') {
+            chef.src = chefDisgust; // switch face
+            setTimeout(() => {
+                chef.src = chefNormal; // revert after 2 seconds
+            }, 2000);
+        }
+    }
+
+    // Attach event listeners to all buttons
+    Object.keys(ingredients).forEach(btnId => {
+        const btn = document.getElementById(btnId);
+        btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            toggleIngredient(btnId, btn);
+        });
+    });
+
+    // Move ingredient with mouse
+    document.addEventListener('mousemove', (e) => {
+        if (pickedUp && currentIngredient) {
+            currentIngredient.style.left = e.clientX - currentIngredient.width/2 + 'px';
+            currentIngredient.style.top = e.clientY - currentIngredient.height/2 + 'px';
+        }
+    });
+
+    // Drop ingredient on click
+    document.addEventListener('click', () => {
+        if (pickedUp && currentIngredient) {
+            pickedUp = false;
+            currentIngredient.style.pointerEvents = 'auto';
+            currentIngredient = null;
+        }
+    });
+});
+</script>
+
+
+
+</body>
+</html>
